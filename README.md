@@ -39,16 +39,22 @@ The submit button is additionally locked during loading to prevent double submis
 
 ## AI Tools
 
-Used Cursor (Claude) to:
-- scaffold the composable with async submit logic
-- generate component boilerplate with correct v-model pattern
-- draft README structure
+**Tool used:** Cursor (powered by Claude)
 
-Verified manually:
-- `prompt.trim()` validation logic in `isFormValid`
-- Status transitions: idle → loading → success/error
-- Button disabled conditions
-- Component props and emits API design
+**What I used it for:**
+Before writing any code, I prepared a structured markdown guide (`vue-test-assignment-guide.md`) that defined the architecture, component breakdown, and contained step-by-step prompts for each part of the project. I referenced it in Cursor Chat via `@` during development. This let me work fast while keeping full control over every decision.
 
----
+Specifically, Cursor helped with:
+- scaffolding `useVideoWorkflow.js` — composable structure and async submit logic
+- generating component boilerplate with correct `<script setup>` and v-model pattern
+- keeping styles consistent across components
 
+**What it helped speed up:**
+Boilerplate and repetitive structure — props, emits, scoped styles. The overall development time was around 2 hours instead of 3–4.
+
+**What I verified manually:**
+- `prompt.trim()` is used in `isFormValid`, not just `prompt`
+- `submitWorkflow` correctly resets to `'loading'` on every call, including after an error
+- Button `:disabled` is bound to both `!isFormValid` and `status === 'loading'`
+- Component props and emits API matches actual usage in `App.vue`
+- No logic leaked into `App.vue` that belongs in the composable
