@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 
 export default function useVideoWorkflow() {
   const selectedWorkflow = ref(null)
@@ -14,6 +14,12 @@ export default function useVideoWorkflow() {
       selectedDuration.value !== null &&
       prompt.value.trim() !== ''
     )
+  })
+
+  watch([selectedWorkflow, selectedAspectRatio, selectedDuration, prompt], () => {
+    if (status.value === 'success' || status.value === 'error') {
+      status.value = 'idle'
+    }
   })
 
   async function submitWorkflow() {

@@ -1,5 +1,4 @@
 <script setup>
-import { nextTick, ref, watch } from 'vue'
 import OptionSelector from './components/OptionSelector.vue'
 import PromptInput from './components/PromptInput.vue'
 import StatusMessage from './components/StatusMessage.vue'
@@ -15,53 +14,6 @@ const {
   isFormValid,
   submitWorkflow,
 } = useVideoWorkflow()
-
-const statusAnchorEl = ref(null)
-
-function easeInOutCubic(t) {
-  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
-}
-
-function smoothScrollToY(targetY, durationMs = 550) {
-  const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-  if (prefersReducedMotion) {
-    window.scrollTo(0, targetY)
-    return
-  }
-
-  const startY = window.scrollY || window.pageYOffset
-  const delta = targetY - startY
-  const start = performance.now()
-
-  function step(now) {
-    const elapsed = now - start
-    const t = Math.min(1, elapsed / durationMs)
-    const y = startY + delta * easeInOutCubic(t)
-    window.scrollTo(0, y)
-    if (t < 1) requestAnimationFrame(step)
-  }
-
-  requestAnimationFrame(step)
-}
-
-watch(
-  status,
-  async (next) => {
-    if (next === 'idle') return
-    await nextTick()
-    const compact = window.matchMedia?.('(max-height: 820px), (max-width: 768px)').matches
-    if (compact) return
-    const el = statusAnchorEl.value
-    if (!el) return
-    const rect = el.getBoundingClientRect()
-    const margin = 12
-    const fullyVisible = rect.top >= margin && rect.bottom <= window.innerHeight - margin
-    if (fullyVisible) return
-    const y = window.scrollY + rect.top - margin
-    smoothScrollToY(y, 650)
-  },
-  { flush: 'post' }
-)
 </script>
 
 <template>
@@ -107,8 +59,9 @@ watch(
       Start generation
     </button>
 
-    <div ref="statusAnchorEl" />
-    <StatusMessage :status="status" />
+    <div class="status-slot">
+      <StatusMessage :status="status" />
+    </div>
   </main>
 </template>
 
@@ -117,6 +70,7 @@ watch(
   max-width: 640px;
   margin: 0 auto;
   padding: 32px 16px;
+  min-height: 100vh;
   font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
   display: flex;
   flex-direction: column;
@@ -152,6 +106,10 @@ watch(
   cursor: not-allowed;
 }
 
+.status-slot {
+  min-height: 52px;
+}
+
 @media (max-height: 820px), (max-width: 768px) {
   .page {
     padding: 16px 16px;
@@ -164,6 +122,10 @@ watch(
 
   .submit {
     padding: 9px 12px;
+  }
+
+  .status-slot {
+    min-height: 44px;
   }
 }
 </style>

@@ -90,6 +90,9 @@ defineProps({
   white-space: pre-wrap;
   word-break: break-word;
   font-weight: 500;
+  max-height: 120px;
+  overflow: auto;
+  padding-right: 6px;
 }
 
 @media (max-height: 820px), (max-width: 768px) {
@@ -108,6 +111,10 @@ defineProps({
   .row {
     grid-template-columns: 96px 1fr;
     gap: 8px;
+  }
+
+  .value.prompt {
+    max-height: 80px;
   }
 }
 </style>
