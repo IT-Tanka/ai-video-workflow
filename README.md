@@ -52,18 +52,3 @@ Verified manually:
 
 ---
 
-## Pre-Submission Checklist
-
-Go through this yourself before sending the assignment:
-
-- [ ] `npm run dev` starts without errors in the terminal
-- [ ] Button is disabled when any selector is not chosen
-- [ ] Button is disabled when prompt is empty or contains only spaces
-- [ ] Button is disabled during loading (try clicking twice fast)
-- [ ] After clicking Start: loading state is visible for ~1–2 seconds
-- [ ] Success or error message appears after loading ends
-- [ ] Clicking Start again after error: loading appears again (not stuck)
-- [ ] Summary always shows all four rows, with `—` for empty fields
-- [ ] No `console.log` left anywhere in the code
-- [ ] README.md is present with all four required sections
-- [ ] Logic is in the composable, not scattered in App.vue
