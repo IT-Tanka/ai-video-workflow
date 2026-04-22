@@ -94,5 +94,15 @@ function selectOption(option) {
   background: #eff6ff;
   color: #1d4ed8;
 }
+
+@media (max-height: 820px), (max-width: 768px) {
+  .option-selector {
+    gap: 4px;
+  }
+
+  .option {
+    padding: 6px 8px;
+  }
+}
 </style>
 

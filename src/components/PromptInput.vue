@@ -48,8 +48,7 @@ function onInput(e) {
 }
 
 .textarea {
-  box-sizing:border-box;
-  max-width:640px;
+  box-sizing: border-box;
   width: 100%;
   min-height: 120px;
   resize: vertical;
@@ -81,6 +80,17 @@ function onInput(e) {
   font-size: 12px;
   color: #6b7280;
   align-self: flex-end;
+}
+
+@media (max-height: 820px), (max-width: 768px) {
+  .prompt-input {
+    gap: 4px;
+  }
+
+  .textarea {
+    min-height: 80px;
+    padding: 7px 9px;
+  }
 }
 </style>
 

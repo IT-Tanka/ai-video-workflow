@@ -91,5 +91,24 @@ defineProps({
   word-break: break-word;
   font-weight: 500;
 }
+
+@media (max-height: 820px), (max-width: 768px) {
+  .panel {
+    padding: 10px;
+  }
+
+  .title {
+    margin-bottom: 6px;
+  }
+
+  .rows {
+    gap: 6px;
+  }
+
+  .row {
+    grid-template-columns: 96px 1fr;
+    gap: 8px;
+  }
+}
 </style>
 

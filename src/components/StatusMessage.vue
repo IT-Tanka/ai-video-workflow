@@ -78,5 +78,22 @@ defineProps({
     transform: rotate(360deg);
   }
 }
+
+@media (max-height: 820px), (max-width: 768px) {
+  .wrap {
+    padding: 8px 10px;
+  }
+
+  .loading {
+    gap: 8px;
+  }
+
+  .wrap,
+  .loading,
+  .success,
+  .error {
+    font-size: 13px;
+  }
+}
 </style>
 

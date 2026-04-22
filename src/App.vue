@@ -1,4 +1,5 @@
 <script setup>
+import { nextTick, ref, watch } from 'vue'
 import OptionSelector from './components/OptionSelector.vue'
 import PromptInput from './components/PromptInput.vue'
 import StatusMessage from './components/StatusMessage.vue'
@@ -14,6 +15,53 @@ const {
   isFormValid,
   submitWorkflow,
 } = useVideoWorkflow()
+
+const statusAnchorEl = ref(null)
+
+function easeInOutCubic(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+}
+
+function smoothScrollToY(targetY, durationMs = 550) {
+  const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  if (prefersReducedMotion) {
+    window.scrollTo(0, targetY)
+    return
+  }
+
+  const startY = window.scrollY || window.pageYOffset
+  const delta = targetY - startY
+  const start = performance.now()
+
+  function step(now) {
+    const elapsed = now - start
+    const t = Math.min(1, elapsed / durationMs)
+    const y = startY + delta * easeInOutCubic(t)
+    window.scrollTo(0, y)
+    if (t < 1) requestAnimationFrame(step)
+  }
+
+  requestAnimationFrame(step)
+}
+
+watch(
+  status,
+  async (next) => {
+    if (next === 'idle') return
+    await nextTick()
+    const compact = window.matchMedia?.('(max-height: 820px), (max-width: 768px)').matches
+    if (compact) return
+    const el = statusAnchorEl.value
+    if (!el) return
+    const rect = el.getBoundingClientRect()
+    const margin = 12
+    const fullyVisible = rect.top >= margin && rect.bottom <= window.innerHeight - margin
+    if (fullyVisible) return
+    const y = window.scrollY + rect.top - margin
+    smoothScrollToY(y, 650)
+  },
+  { flush: 'post' }
+)
 </script>
 
 <template>
@@ -59,6 +107,7 @@ const {
       Start generation
     </button>
 
+    <div ref="statusAnchorEl" />
     <StatusMessage :status="status" />
   </main>
 </template>
@@ -101,5 +150,20 @@ const {
 .submit:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+@media (max-height: 820px), (max-width: 768px) {
+  .page {
+    padding: 16px 16px;
+    gap: 12px;
+  }
+
+  .heading {
+    font-size: 22px;
+  }
+
+  .submit {
+    padding: 9px 12px;
+  }
 }
 </style>
